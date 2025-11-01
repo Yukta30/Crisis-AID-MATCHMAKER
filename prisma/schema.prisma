@@ -1,0 +1,48 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cause {
+  id                   String   @id @default(cuid())
+  name                 String
+  description          String
+  region               String
+  city                 String?
+  category             String
+  goal                 Int
+  amountRaised         Int      @default(0)
+  repoUrl              String?
+  verificationScore    Int      @default(70)
+  needs                String   @default("food, water, shelter")
+  destinationAccountId String?
+  identityStatus       String?
+  createdAt            DateTime @default(now())
+
+  donations            Donation[]
+}
+
+model Donation {
+  id              String   @id @default(cuid())
+  causeId         String
+  cause           Cause    @relation(fields: [causeId], references: [id])
+  amount          Int
+  currency        String?
+  donorEmail      String?
+  status          String
+  stripeSessionId String
+  createdAt       DateTime @default(now())
+}
+
+model SplitAllocation {
+  id        String   @id @default(cuid())
+  sessionId String
+  causeId   String
+  amount    Int
+}

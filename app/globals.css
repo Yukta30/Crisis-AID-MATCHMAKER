@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grad: linear-gradient(90deg, #6a5cff, #ff4db6);
+}
+.btn { @apply px-4 py-2 rounded-xl font-medium text-white; background-image: var(--grad); }
+.card { @apply rounded-2xl border border-gray-200 bg-white shadow-sm; }
+.badge { @apply text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700; }
